@@ -1,3 +1,4 @@
 __pycache__/
 cube_*.npz
 radial_*.npz
+spin/*.npz
