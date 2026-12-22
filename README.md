@@ -1,0 +1,62 @@
+# SointuAstra
+
+Can a crowd of ring resonators tuned to log primes reproduce the zeta zeros?
+This first reduced model fails the direct test. Between 5000 and 5400 it
+produces 3314 levels for 428 zeros. Even allowing every zero to choose its
+closest level, 141 of 199 circular shifts do at least as well.
+
+![Ring geometry and spectral amplitudes](comparison.png)
+
+## Reproduce
+
+From this directory with Python 3.11 or newer run
+
+    python -m pip install -r requirements.txt
+    python astra.py
+    python verify.py
+
+The second command regenerates all tables, model spectra and figure.
+The third checks outer times, ordering, every saved resonance against
+the unitary map and every nearest match. zeros.npy comes from Antti
+Luode's Sointu results (zeros.py, MIT, see LICENSE). Only the first
+400 units of that dataset are used. No zeros enter the tuning.
+
+## What is an atom here?
+
+Nine sites each have three prescribed concentric one-way channels.
+A central bias and normalized radial ground mode determine a trial
+index sqrt(1+5*(bias squared + mode intensity)). Iterate the ground
+mode of a three-site Hamiltonian with inverse index on the diagonal
+and hopping -0.18 until intensity converges. Multiply the resulting
+index profile by one constant per atom to set the outer travel time.
+rings.csv lists equivalent fields and all three times. This scaling
+leaves the radial mode fixed. All atoms thus share one radial shape.
+The middle time happens to be within 0.1% of the outer time.
+
+This is a stationary feedback approximation inspired by TADS.
+Rings and chirality are imposed. There is no time-dependent nonlinear
+field or demonstration of self-assembly. Coupling between adjacent
+rings uses mode products, and between outer rings a Gaussian function
+of edge separation. A 0.1 turn phase is added per circulation.
+Resonances occur when S diag(exp(i k T)) has eigenvalue one.
+Positive delays make eigenphases advance. Counting wraps of their
+sum and bisecting each rank avoids losing close pairs to sign tests.
+
+## Reading the outputs
+
+- prime.txt, integer.txt and random.txt give raw frequencies for
+  log primes through 23, log integers 2 through 10 and one seeded
+  uniform sample in log time. The integer set includes primes.
+- summary.csv gives counts, number variance in windows of ten mean
+  spacings, and mean nearest distance in model spacings. Lower is
+  closer. Shift controls wrap zeros within the test interval.
+  nearest.csv allows reuse and skips surplus levels. A one-to-one
+  match is already ruled out by the counts.
+- peaks.csv gives absolute mean exp(i k log q) at selected prime
+  powers. This ignores signs and phases. Imprinted periods alone
+  cannot establish a match.
+
+The prime variance is 4.31 versus 0.316 for the zeros. This single
+geometry and random draw cannot isolate the effect of primality.
+A useful next test would match total delays across controls and
+vary the radial profile to separate the two nearly equal periods.
