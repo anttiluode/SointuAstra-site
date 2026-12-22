@@ -165,3 +165,36 @@ first ten radius bins. Core/empty maxima are 1.55/1.54 and 1.58/1.57.
 Padding interpolates, with actual resolution about 0.079. The peaks
 are unresolved within each pair. The sponge can reflect waves.
 No evidence here establishes a separate bound mode or atomic spacing.
+
+## Do frequencies predict shell distances?
+
+Run python ruler_run.py, python ruler_predict.py, python ruler_score.py,
+then python ruler_flux.py. The five 3D runs use the volume model with
+a baseline, off-center kick, wider pulse, larger box and finer spacing.
+NPZ files contain time, mean radius, shell-averaged speed and signed
+field displacement. The average suppresses angular structure.
+
+Prediction uses only 40 <= t < 100. forecast.json lists Hann spectral
+maxima above 2% of the strongest central amplitude and forecasts for
+its first three multiples. phase.csv reports mean local speeds and
+integrated radial phase. For a regular standing wave assume vacuum
+restoring coefficient 2 and integrate sqrt(w^2-2)/mean(c) from zero.
+Below cutoff no propagating peaks are forecast. This approximation
+ignores nonlinear potential curvature, frequency drift and lattice
+dispersion. Phase (j+1/2) pi predicts maxima of r times amplitude.
+
+![Test](ruler/test.png)
+
+In scores.csv persistence requires 15% relative prominence in both
+100-150 and 150-200 within 1.05 grid cells. Match tolerance is 0.7
+cells. The synthetic standing wave recovers six peaks (the seventh
+is at the edge), the outgoing control zero. The real runs show one
+persistent maximum per frequency, so no intershell ratios exist.
+The third harmonic is poorly resolved at about four cells per wave.
+
+After scoring, propagation.csv checks the second harmonic phase
+slope over radii 5 to 9.9. With exp(-i omega t) analysis a negative
+slope indicates outward travel. The ten fitted outward wavenumbers
+are 2.01 to 2.12 versus 1.95 to 1.97 in the vacuum approximation.
+This is a phase diagnostic, not a direct energy flux calculation.
+No atomic length calibration or prime relationship follows.
