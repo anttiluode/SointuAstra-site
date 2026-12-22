@@ -60,3 +60,30 @@ The prime variance is 4.31 versus 0.316 for the zeros. This single
 geometry and random draw cannot isolate the effect of primality.
 A useful next test would match total delays across controls and
 vary the radial profile to separate the two nearly equal periods.
+
+## 3D environment pilot
+
+Run python medium.py to regenerate medium.csv and holdout.csv.
+This independent experiment uses the core MiniWoW update from
+Antti Luode's phi-world-theory/best.py with periodic boundaries,
+no agents, no seeded atoms, no prime input and no twist.
+Initial field is independent Gaussian noise (SD 0.1) at rest.
+400 steps of 0.1 with linear coefficient 1 and cubic 0.2.
+Each of 8 tension/damping settings uses four shared seeds on
+10 and 12 site cubes (unit spacing, different volumes, not a
+continuum convergence test).
+
+At time 40 freeze the speed and solve the passive scalar wave
+problem using the symmetric matrix c (-Laplacian) c. This omits
+potential curvature and live field feedback during measurement.
+Compare ordered gap ratios of modes 81 through 480 with the first
+400 saved zeros. Rank 1 means highest correlation over cyclic
+shifts of 398 ratios. This arbitrary alignment is exploratory.
+Neither this test nor the mean ratio identifies prime powers.
+
+Mean ratios per setting and size ranged from 0.464 to 0.544
+against 0.614. Default tension 5 and damping 0.001 had mean
+correlations +0.033 and +0.035. With eight new seeds on the
+12 cube and the next 400 zeros this fell to -0.026 (mean ratio
+0.530). No reproducible alignment here. The real symmetric probe
+is reciprocal even when damping changes the background.
