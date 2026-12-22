@@ -87,3 +87,25 @@ correlations +0.033 and +0.035. With eight new seeds on the
 12 cube and the next 400 zeros this fell to -0.026 (mean ratio
 0.530). No reproducible alignment here. The real symmetric probe
 is reciprocal even when damping changes the background.
+
+## Can a core persist without returning waves?
+
+Run python core.py. See core.txt and core.png. First replay the 2D
+phiworld2.py Gaussian with fixed width and periodic boundaries at two
+box sizes. Compare a 50-sample ray at step 147. This tests early rings only.
+
+The separate 3D radial model uses f = phi / sqrt(5), y = f - 1.
+Acceleration is Laplacian(f)/(1+T*y^2) + f - f^3 minus sponge drag.
+The linear control replaces the potential force with -2y at T=0.
+Use u=r*y with zero endpoints and a quadratic damping layer in
+the last 15 units. Initial y=-2 exp(-(r/w)^2), zero discrete velocity.
+No biharmonic term, uniform damping, agents or imposed shells.
+T measures displacement from the chosen vacuum, so it differs from
+the old tension. Width 2.8 is motivated by Honda's oscillon studies
+https://bh0.phas.ubc.ca/Theses/Phd/honda.pdf
+
+SD and dominant angular frequency use times 300 to 500. The far
+sponge starts at 305, beyond a continuum round trip by time 500
+for waves launched near the core. Numerical leakage is possible.
+Spherical symmetry excludes angular instabilities. This is a finite
+lifetime test, with no claim of an atom or a prime spectrum.
