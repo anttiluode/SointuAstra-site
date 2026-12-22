@@ -130,3 +130,38 @@ No tuning to atomic data. The hydrogen maxima are 3 +/- sqrt(5)
 in Bohr radii. See https://courses.physics.ucsd.edu/2016/Winter/physics2d/hw/hw10.pdf
 A single peak cannot reproduce their ratio. This tests the initial
 pulse, not all possible excited modes or spontaneous formation.
+## Drive and release
+
+Run python radial_drive.py, python excite.py and python drive_report.py
+in order. The first two generate local NPZ time series. The last builds
+drive_results.csv and drive.png. All times and angular frequencies are
+dimensionless. No atomic distances or primes enter the drive.
+
+![Release test](drive.png)
+
+The initial volume.py core has no kick. Let it evolve until t=60.
+Apply a cosine drive with a sine-squared envelope through t=100.
+Measure RMS over radial bins through radius 5, equally weighted,
+in two windows (100 to 140 and 160 to 200). These are field amplitudes,
+not energies. Empty controls start at the stable vacuum.
+
+Radial 3D scan (spherical symmetry): compare opposite drives with an
+undriven reference. Take half the difference, then project away the
+reference time derivative in 10-unit blocks over radii through 20.
+This first-order timing correction can remove genuine overlapping
+motion and leave nonlinear phase errors. At 1.3 the late RMS drops
+from 0.255 to 0.0235. Halving the drive reduces the residual to about
+0.005. No two peaks above 5% prominence in r squared times temporal
+variance in the primary sweep. This proxy is not electron probability.
+
+Cartesian 3D scan: drive the x squared minus y squared angular pattern
+and project onto that pattern per spherical bin. The undriven projection
+vanishes by symmetry. A quadrupole is imposed here, so only persistence
+after release is informative. At 1.5 the late amplitude exceeds empty
+by 8.1 times on 65 cubed and 3.3 times on 85 cubed. Both core responses
+decline. For a frequency check use a Hann window on the last 400
+samples, FFT length 4096 along time, and maximize the norm over the
+first ten radius bins. Core/empty maxima are 1.55/1.54 and 1.58/1.57.
+Padding interpolates, with actual resolution about 0.079. The peaks
+are unresolved within each pair. The sponge can reflect waves.
+No evidence here establishes a separate bound mode or atomic spacing.
