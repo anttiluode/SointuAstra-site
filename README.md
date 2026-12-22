@@ -109,3 +109,24 @@ sponge starts at 305, beyond a continuum round trip by time 500
 for waves launched near the core. Numerical leakage is possible.
 Spherical symmetry excludes angular instabilities. This is a finite
 lifetime test, with no claim of an atom or a prime spectrum.
+
+## Unrestricted Cartesian 3D test
+
+Run python volume.py then python shape.py. The same modified core
+equation at T=0.1 and width 2.8 now evolves on a full cube. Add an
+off-axis Gaussian displacement of height 0.15. A sponge fills the
+last five radial units before the nearest face. Boundary returns
+are possible. Compare the larger cube. Time step is 0.4 times spacing.
+volume.txt columns are grid half-count, spacing, displacement, linear
+flag, late central SD, angular frequency estimate, midplane SD at
+radius 8, and off-center SD peaks. Late window is 100 to 160.
+CSV names encode the first four columns. See volume.png and shape.png.
+
+For a scale-free first screen compare the number of peaks in
+r squared times squared ring-averaged midplane SD (a spherical
+proxy only) with hydrogen 2s radial probability. Use 5% prominence.
+The field is classical and no electron probability is implied.
+No tuning to atomic data. The hydrogen maxima are 3 +/- sqrt(5)
+in Bohr radii. See https://courses.physics.ucsd.edu/2016/Winter/physics2d/hw/hw10.pdf
+A single peak cannot reproduce their ratio. This tests the initial
+pulse, not all possible excited modes or spontaneous formation.
