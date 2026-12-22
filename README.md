@@ -255,3 +255,42 @@ increments of neighboring complex overlaps, in turns. For a doublet
 this need not be integer. No large circulation in 2460 eligible loop
 samples. Samples overlap and do not rule out tilted or remote vortices.
 A synthetic one-turn loop and SU(2) covariance tests are in spin_check.py.
+
+## Oscillon families and external confinement
+
+![Survey and pressure](family/family.png)
+
+Run family.py, family_long.py, family_kick.py, family_bath.py,
+family_pressure.py and family_plot.py with Python in that order.
+These use the radial 3D core.py model, not the later spinor model.
+There is no angular motion in spherical symmetry. No prime input.
+
+Initial displacement is -A exp(-(r/W)^2). The survey uses h=0.2,
+dt=0.08 and a 15 unit sponge ending at 60. For t=400 to 600 the
+screen requires central SD above 0.3, SD at radius 8 below 10%
+of central and dominant angular frequency below sqrt(2). 61 pass,
+each with one peak in r squared times temporal variance at 5%
+prominence. The RMS radius uses this same weight within radius 8.
+A 200-unit window resolves about 0.031 in angular frequency.
+FFT interpolation is not evidence for quantized levels.
+
+Six deliberately selected cases cover the observed frequency range.
+The same three remain strong at 4000 with h halved and separately
+with the domain doubled. This is not a population survival rate.
+kick and kickfine store time x kick x probe (center,12,22) at
+interval 0.16. A velocity kick at 800 acts at different phases
+on different grids. The -0.1 case fades only on the coarse grid.
+Both unforced reference cores remain active at 10000.
+
+Two different interventions run from t=200 through 800.
+Bath drives the radial variable r*y from a Gaussian source at 35.
+This sends coherent radiation both ways. It is not static pressure.
+Controls include the same drive on vacuum and the undriven core.
+Pressure adds the negative derivative of P*y^4/(1+y^4) to the
+field acceleration, a chosen local volume penalty with unchanged
+linear vacuum cutoff. It ramps up and down over 100 time units.
+This is an effective potential, not a dynamical external fluid.
+The core remains strong through P=0.070 and disperses from 0.080
+on both grids. P=0.075 changes outcome with resolution. The final
+window is 1050 to 1200. RMS radii in pressure tables use radius 12.
+Ignore radii of dispersed fields. No claim about QCD or atomic orbits.
