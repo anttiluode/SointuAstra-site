@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SointuAstra · Field experiments</title>
+<style>
+body{margin:auto;max-width:980px;background:#0b1520;color:#e4edf3;font:18px/1.6 system-ui;padding:4vw}a,small{color:#74e0cf}small{letter-spacing:.14em}h1{font-size:clamp(42px,10vw,104px);letter-spacing:-.06em;line-height:1;margin:40px 0 16px}h2{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.03em}p{max-width:710px}section{border-top:1px solid #344858;margin-top:48px;padding-top:30px}img{width:100%;border-radius:8px;margin:12px 0}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}a{text-underline-offset:4px}
+</style>
+<nav><small>COMPUTATIONAL PHYSICS</small><a href="https://github.com/anttiluode/SointuAstra-site">Site source ↗</a></nav>
+<h1>SointuAstra</h1>
+<p>How can an oscillating field hold itself together? These numerical experiments follow localized waves as they form, exchange charge, collide and disperse. All quantities are in simulation units.</p>
+<section><small>01 / COMPLEX FIELD</small><h2>A bright rim that breathes</h2>
+<p>Charge moves between the center and the rim while the total stays near 571.27. At time 93.2 the detector marks 29 peaks in a single connected region. The simulation tracks a classical field charge. It does not identify an electron.</p>
+<img src="gemini_flow.png" alt="Charge inside two radial regions oscillates while the total remains steady">
+</section>
+<section><small>02 / INTERACTION</small><h2>Timing changes the encounter</h2><p>Two cores start 12 units apart. Read downward through time. The synchronized pair comes together, while the half-turn pair separates. The collision remnant depends on grid resolution.</p>
+<img src="pair.png" alt="Three space-time plots of cores starting at different phase offsets"></section>
+<section><small>03 / LIFETIMES</small><h2>What survives across 1,024 runs?</h2><p>372 seeded pulses stayed localized through the final three observation windows. This counts outcomes in a radial model. It does not count particle species.</p>
+<img src="census.png" alt="Survival and phase coherence across four tensions">
+<a href="https://github.com/anttiluode/SointuAstra-site#readme">View gallery source ↗</a></section>
+</html>
+
