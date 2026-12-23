@@ -403,3 +403,41 @@ spontaneous formation. The simulation tests only one pulse family.
 An early contrast trial exceeded the wave stability limit and an
 early cube sponge overdamped corners. Recomputed with dt=h/10 for
 contrast and a capped sponge for cube. All reported runs are finite.
+
+## Discovery survey 1: lifetime and phase
+
+Run discovery.py, discovery_report.py and discovery_wave.py in this
+order. The raw main/fine/far NPZ files regenerate locally. CSV files,
+blocks and plots are tracked. Index in phase and propagation tables
+is the zero-based data row of main.csv. No physical unit calibration.
+
+![Census](discovery/census.png)
+
+Use the vacuum-normalized 307 contrast model with spherical symmetry
+and a sponge. Start 256 random two-scale pulses with a velocity kick
+at four tensions. Keep the seed fixed across tensions. Measure signed
+displacement at the center and radii 2, 4, 8 and 14 every 0.2 units.
+The grid spacing is 0.25, dt=0.1. Repeat the first 32 seeds at 0.125
+and separately increase radius from 40 to 64. Final classification
+agrees in both checks. This is a seeded survival experiment. The
+symmetry precludes separated particles, angular modes and vortices.
+
+Twenty-unit blocks pass if central SD exceeds 0.25 and four times
+the SD at radius 8. First and last are block boundaries. Ongoing
+requires the last three blocks. These durations are censored. Of
+600 ended runs, 507 pass only the first block. The remaining 93
+have longer transients. None reappears after dropping out.
+This screen cannot identify distinct species or sub-block lifetimes.
+
+Over the last eight blocks take the phase of the outer signal at
+twice the strongest central frequency minus twice the central phase.
+Report the magnitude of the mean unit phasor. Compare with 100 cyclic
+reassignments of outer signals within tension. No amplitude gate.
+The short-window resolution is about 0.31 rad/time despite FFT padding.
+Do not infer quantized levels from repeated frequency bins.
+
+Replay the first 12 persistent runs per tension. Fit unwrapped phase
+at twice the late core frequency from radius 4 to 14 over t=120 to 240.
+All slopes indicate outward motion, 32 have RMS phase residual below
+0.3 rad. This tests a traveling-wave interpretation, not energy flux.
+No internal gauge variables or particle identities are assumed.

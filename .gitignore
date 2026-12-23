@@ -2,3 +2,6 @@ __pycache__/
 cube_*.npz
 radial_*.npz
 spin/*.npz
+discovery/main.npz
+discovery/fine.npz
+discovery/far.npz
