@@ -1,6 +1,6 @@
 # SointuAstra
 
-[Experiment gallery](https://anttiluode.github.io/SointuAstra/) · [Companion project Sointu](https://github.com/anttiluode/Sointu)
+[Experiment gallery](https://anttiluode.github.io/SointuAstra-site/) · [Companion project Sointu](https://github.com/anttiluode/Sointu)
 
 ## A breathing complex field
 
@@ -480,3 +480,4 @@ measured reservoir. CSV columns give instantaneous rates except E.
 Halving dt reduces the radius-20 integrated residual from about
 0.975 to 0.244 through the last sample before t=24.
 No isolated source and receiver are identified by this test.
+
