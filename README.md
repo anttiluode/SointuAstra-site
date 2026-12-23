@@ -370,3 +370,36 @@ zeros are shown for context. They are not independent simulations.
 No zero data enter selection. Count variance is sensitive to unfolding.
 The phase-coupled local spacing is generic under shuffling. No unique
 parameters, individual zero match or derivation of the coupling follows.
+
+## 307 Magic Box
+
+Run magic.py, magic_radial.py, magic_contrast.py, magic_cube.py and
+magic_plot.py in order. All results are under magic/. No UI required.
+
+![Threshold and speed controls](magic/comparison.png)
+
+The first test reproduces the field update and three seeds from
+307 best.py without agents or nested feedback. Component counts
+apply opening and a minimum of ten cells before agent matching.
+The display fraction uses 64/N. Runs are illustrative, not dated
+screenshot reconstructions. The original boundary mode varies
+with seed and N changes domain size at fixed unit spacing.
+
+The other tests start in the positive vacuum at sqrt(5), with
+phi/sqrt(5) = 1 - 2 exp(-r^2/w^2), damping .001 and a sponge.
+The lens uses c?=1/(1+T phi?) at T=5, matched uses 1/26 and fast
+uses 1. pulse.csv covers unconstrained cubes. radial.csv checks
+smaller steps with spherical symmetry. Strong lensing at width
+2.8 gives growing, unresolved signals with refinement. Exclude
+this branch from particle claims. The narrow w=0.6 lens signal
+also fails to persist on fine radial meshes.
+
+For contrast.csv and cube.csv use distance in units of vacuum
+speed so c?=(1+5T)/(1+T phi?), width 0.6 sqrt(26) in those units.
+This varies lens contrast at fixed width in wave travel time.
+The 3D cube includes a weak off-center bump and two resolutions.
+Central SD is amplitude, not binding energy. No seeded pulse proves
+spontaneous formation. The simulation tests only one pulse family.
+An early contrast trial exceeded the wave stability limit and an
+early cube sponge overdamped corners. Recomputed with dt=h/10 for
+contrast and a capped sponge for cube. All reported runs are finite.
