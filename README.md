@@ -326,3 +326,47 @@ This cannot test all angular modes. The in-phase collision remnant
 depends on resolution. For quarter turns the two longer runs (box 36)
 pass near the same distance at t=230 but subsequently diverge.
 No direct force measurement or proof of a preferred separation.
+
+## Inverse search for the Montgomery-Dyson pair curve
+
+Run inverse.py, inverse_test.py and inverse_report.py in order.
+See inverse/train.csv, frozen.json, validation.csv and test*.npz.
+
+![Fresh tests](inverse/comparison.png)
+
+Target for positive separation s is 1 - sinc(s)^2 with sinc(s) =
+sin(pi s)/(pi s). This is the unitary bulk pair density and
+Montgomery's conjectured limiting zero statistic. See
+https://dlmf.nist.gov/25.2 and https://public.websites.umich.edu/~hlm/paircor1.pdf .
+GOE is the separate orthogonal comparison. Level repulsion is a
+statistical property of frequencies, not a measured force in space.
+
+Periodic 3D real clocks start at rest from Gaussian noise of SD A.
+Evolve the full lapse model for 120 steps with dt=0.1 and light
+damping. Freeze speed N and clock coordinates y,v. Probe the passive
+positive matrix N (2 - covariant Laplacian) N. On each forward link
+the optional phase is g times y_i v_j - v_i y_j. Reverse links are
+conjugates. This coupling is an added hypothesis. It is not the
+linearization or measured spectrum of the live nonlinear medium.
+A pure gradient gauge leaves eigenvalues unchanged. Reversing all
+phases conjugates the matrix and also preserves its eigenvalues.
+Both checks are asserted during validation.
+
+Search T x A x g on 45 settings using six common 7-cube seeds.
+Rank by RMS pair density error over 20 bins from 0 to 3, independent
+of gap ratio. Central 60 percent of frequencies, Gaussian smoothed
+count with bandwidth 12 median gaps, discard 20 ends on each side.
+Only use anchors with room for all three spacings. Gap ratios use
+raw retained levels. The original polynomial unfolding was rejected
+before ranking because it was not monotone. Freeze overall and best
+zero coupling settings before 40 fresh 7 and 24 fresh 9 cube tests.
+Different volumes at unit spacing are not continuum convergence.
+Shuffle all oriented forward phases while keeping the speed map fixed.
+Compare to independent random matrices of the same size.
+
+Exploratory longer-range check uses separate cubic count unfolding,
+30 levels trimmed at each end. Ten sequential blocks of saved Sointu
+zeros are shown for context. They are not independent simulations.
+No zero data enter selection. Count variance is sensitive to unfolding.
+The phase-coupled local spacing is generic under shuffling. No unique
+parameters, individual zero match or derivation of the coupling follows.
