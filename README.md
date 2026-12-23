@@ -294,3 +294,35 @@ The core remains strong through P=0.070 and disperses from 0.080
 on both grids. P=0.075 changes outcome with resolution. The final
 window is 1050 to 1200. RMS radii in pressure tables use radius 12.
 Ignore radii of dispersed fields. No claim about QCD or atomic orbits.
+
+## Two clocks
+
+Run clocks_single.py, clocks_pair.py and clocks_report.py in order.
+See clocks/single.csv and clocks/summary.csv. The single-core test
+uses N? = n?/(1+0.1 y?), multiplying either the Laplacian alone
+or the entire acceleration including the potential. External n is
+constant. The sponge damping rate also scales with n. Core rates are
+upward crossing estimates in matched intervals 120 <= n t < 280.
+The homogeneous column is analytic. The full equation rescales time
+exactly in the continuum for uniform external n. This checks the
+implementation and does not establish a spacetime metric.
+
+![Paired fields](clocks/pair.png)
+
+The three panels show absolute displacement on the innermost axial
+line versus time. Pair file labels encode starting distance, initial
+fractional period offset, second width, mesh step, full flag and box
+half length. Each core is prepared separately near time 100. Offset
+uses a fraction of its measured trough interval, rounded to steps.
+Evolution uses the 3D cylindrical Laplacian with axial symmetry,
+an outer sponge and n=1. Symmetry excludes nonaxial orbits.
+A 20-unit block requires two distinct SD peaks of height 0.3 and
+prominence 0.15 separated by at least 3. Phase in turns wraps at
+half a turn and uses the complex Fourier projection near 1.25.
+Equal initial phases preserve reflection symmetry by construction.
+Shell screening counts extra peaks of distance squared times variance
+on the outward axial rays, within 8 units at 5 percent prominence.
+This cannot test all angular modes. The in-phase collision remnant
+depends on resolution. For quarter turns the two longer runs (box 36)
+pass near the same distance at t=230 but subsequently diverge.
+No direct force measurement or proof of a preferred separation.
