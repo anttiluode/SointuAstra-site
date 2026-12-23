@@ -1,5 +1,21 @@
 # SointuAstra
 
+[Experiment gallery](https://anttiluode.github.io/SointuAstra/) · [Companion project Sointu](https://github.com/anttiluode/Sointu)
+
+## A breathing complex field
+
+![Charge flow](gemini_flow.png)
+
+Run `python gemini_frame.py` for a headless reproduction of the supplied
+Gemini PhiWorld2 complex preset. The initial Gaussian carries U(1)
+charge. A periodic grid preserves the total to numerical precision
+over 6,000 steps. At t=93.2 the 29 maxima belong to one region above
+the amplitude threshold 0.5. This is a classical charged lump candidate.
+No electric charge, permanent stability or particle identity is inferred.
+[Charge data](gemini_frame.csv)
+
+## Prime rings
+
 Can a crowd of ring resonators tuned to log primes reproduce the zeta zeros?
 This first reduced model fails the direct test. Between 5000 and 5400 it
 produces 3314 levels for 428 zeros. Even allowing every zero to choose its
