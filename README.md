@@ -441,3 +441,26 @@ at twice the late core frequency from radius 4 to 14 over t=120 to 240.
 All slopes indicate outward motion, 32 have RMS phase residual below
 0.3 rad. This tests a traveling-wave interpretation, not energy flux.
 No internal gauge variables or particle identities are assumed.
+
+## PhiWorld2 angle and transport check
+
+Run flow_angles.py followed by flow_budget.py. These reproduce the
+2D default pulse, periodic Laplacian and eight-neighbor strict maximum
+detector. The GUI reads title, image and counter separately. Step 147
+(t=11.76) yields 96 dots. Step 148 yields 108. Each set is unchanged
+pixel for pixel after replacing the field by its circular average.
+This result applies to these frames only. angles.csv also varies grid
+spacing, center and stencil. cos4 and cos8 are angular moments.
+
+![Angular control and flux](flow/flow.png)
+
+Reference energy per cell is v?/2 + (phi?-5)?/20 + one quarter of
+the sum of four squared neighbor differences + 0.01 (L phi)?.
+L is the unit grid Laplacian. Discrete summation by parts gives
+change = -outward transport + local work - damping. Work is
+(c?-1) v L phi. This reference energy is not conserved by the
+variable-speed law. The local work term is bookkeeping, not a
+measured reservoir. CSV columns give instantaneous rates except E.
+Halving dt reduces the radius-20 integrated residual from about
+0.975 to 0.244 through the last sample before t=24.
+No isolated source and receiver are identified by this test.
